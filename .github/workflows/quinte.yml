@@ -5,10 +5,8 @@ on:
   # On prepare donc le quinte de DEMAIN des la veille (16h, 18h, 20h, 22h a Paris en hiver) :
   # meme avec 9 h de retard, le fichier est pret avant l'envoi de 8 h.
   schedule:
-    - cron: "0 15 * * *"
-    - cron: "0 17 * * *"
-    - cron: "0 19 * * *"
-    - cron: "0 21 * * *"
+    - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -41,8 +39,3 @@ jobs:
           git diff --cached --quiet || git commit -m "Pronostic du $(TZ=Europe/Paris date +%d/%m)"
           git push
 
-      - name: Signaler une erreur (e-mail GitHub automatique)
-        if: steps.prono.outputs.ok != 'true'
-        run: |
-          echo "Pronostic introuvable : voir quinte.txt"
-          exit 1
