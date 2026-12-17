@@ -339,7 +339,7 @@ def main() -> int:
     maintenant = datetime.now(ZoneInfo("Europe/Paris"))
     if a.date:
         jour = date.fromisoformat(a.date)
-    elif maintenant.hour >= 8:
+    elif maintenant.hour >= 10:
         # l'apres-midi et le soir, on prepare le quinte de DEMAIN (publie la veille par Equidia
         # et la presse) : le fichier est pret bien avant l'envoi du matin, meme si GitHub
         # lance la tache avec plusieurs heures de retard.
